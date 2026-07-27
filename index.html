@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>배우다 — Learn Hangul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#10131A;
+    --paper-dim:#1B1F29;
+    --ink:#ECE9E1;
+    --indigo:#6D90C4;
+    --indigo-deep:#2D4468;
+    --vermilion:#E2664D;
+    --ochre:#E3A64F;
+    --jade:#55B08C;
+    --line: rgba(236,233,225,0.22);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Noto Sans KR', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--ochre); color:var(--paper);}
+
+  .kr{font-family:'Noto Serif KR', serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(16,19,26,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:960px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .brand{display:flex; align-items:baseline; gap:10px;}
+  .brand .glyph{font-family:'Noto Serif KR',serif; font-weight:900; font-size:22px; color:var(--indigo);}
+  .brand .sub{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); opacity:.55;}
+  nav{display:flex; gap:4px;}
+  nav button{
+    font-family:'Noto Sans KR',sans-serif;
+    font-size:13px; font-weight:700; letter-spacing:.02em;
+    background:none; border:none; cursor:pointer;
+    padding:9px 14px; border-radius:100px;
+    color:var(--ink); opacity:.6;
+    transition:all .18s ease;
+  }
+  nav button:hover{opacity:1;}
+  nav button.active{background:var(--indigo-deep); color:var(--ink); opacity:1;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:960px; margin:0 auto; padding:56px 24px 40px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:32px; align-items:center;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--vermilion); font-weight:600;
+    display:flex; align-items:center; gap:8px; margin-bottom:14px;
+  }
+  .hero-eyebrow::before{content:''; width:16px; height:1px; background:var(--vermilion);}
+  .hero h1{
+    font-family:'Noto Serif KR',serif; font-weight:900;
+    font-size:44px; line-height:1.12; margin:0 0 14px;
+    color:var(--indigo);
+  }
+  .hero p{font-size:15px; line-height:1.65; color:var(--ink); opacity:.75; max-width:46ch; margin:0 0 20px;}
+  .hero-stats{display:flex; gap:22px;}
+  .hstat b{display:block; font-family:'Noto Serif KR',serif; font-size:22px; color:var(--indigo);}
+  .hstat span{font-size:11px; text-transform:uppercase; letter-spacing:.08em; opacity:.55;}
+
+  .hero-mark{
+    aspect-ratio:1; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, var(--indigo), var(--indigo-deep));
+    display:flex; align-items:center; justify-content:center;
+    position:relative; box-shadow:0 18px 40px -14px rgba(21,37,64,0.5);
+  }
+  .hero-mark span{
+    font-family:'Noto Serif KR',serif; color:var(--ink); font-weight:900; font-size:96px;
+    animation:drawGlyph 1.1s ease;
+  }
+  @keyframes drawGlyph{from{opacity:0; transform:scale(.85);} to{opacity:1; transform:scale(1);}}
+  .hero-mark::after{
+    content:'訓民正音'; position:absolute; bottom:16px; font-family:'Noto Serif KR',serif;
+    font-size:11px; letter-spacing:.2em; color:var(--ink); opacity:.45;
+  }
+
+  main{max-width:960px; margin:0 auto; padding:0 24px 100px;}
+  .panel{display:none;}
+  .panel.active{display:block; animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  section.block{margin-top:8px;}
+  .block-head{margin:44px 0 20px;}
+  .block-head .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--jade); font-weight:600;}
+  .block-head h2{font-family:'Noto Serif KR',serif; font-size:26px; margin:6px 0 6px; color:var(--indigo);}
+  .block-head p{font-size:13.5px; opacity:.65; max-width:60ch; line-height:1.6; margin:0;}
+
+  /* ---------- Hangul anatomy cards ---------- */
+  .family-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:20px;}
+  .family-tabs button{
+    font-family:'Noto Sans KR',sans-serif; font-size:12px; font-weight:700;
+    padding:7px 13px; border-radius:8px; border:1px solid var(--line); background:var(--paper-dim);
+    cursor:pointer; color:var(--ink); opacity:.85; transition:all .15s ease;
+  }
+  .family-tabs button.active{background:var(--indigo-deep); color:var(--ink); opacity:1; border-color:var(--indigo-deep);}
+
+  .glyph-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px;}
+  .glyph-card{
+    background:var(--paper-dim); border:1px solid var(--line); border-radius:14px;
+    padding:16px; cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+    position:relative; overflow:hidden;
+  }
+  .glyph-card:hover{transform:translateY(-3px); box-shadow:0 10px 24px -14px rgba(21,37,64,0.35);}
+  .glyph-card .char{font-family:'Noto Serif KR',serif; font-weight:900; font-size:38px; color:var(--indigo); line-height:1;}
+  .glyph-card .rom{font-family:'JetBrains Mono',monospace; font-size:12px; margin-top:6px; color:var(--vermilion); font-weight:600;}
+  .glyph-card .fam{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; opacity:.5; margin-top:8px;}
+  .glyph-card .speak{
+    position:absolute; top:12px; right:12px; width:26px; height:26px; border-radius:50%;
+    background:var(--indigo-deep); color:var(--ink); border:none; cursor:pointer;
+    font-size:12px; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .15s ease;
+  }
+  .glyph-card:hover .speak{opacity:1;}
+
+  .anatomy-note{
+    margin-top:24px; background:var(--indigo-deep); color:var(--ink); border-radius:16px;
+    padding:24px 26px; display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center;
+  }
+  .anatomy-note svg{width:64px; height:64px; flex-shrink:0;}
+  .anatomy-note h3{margin:0 0 6px; font-family:'Noto Serif KR',serif; font-size:16px;}
+  .anatomy-note p{margin:0; font-size:12.5px; line-height:1.6; opacity:.8;}
+
+  /* ---------- Flashcards ---------- */
+  .flash-controls{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap; gap:10px;}
+  .cat-pills{display:flex; gap:6px; flex-wrap:wrap;}
+  .cat-pills button{
+    font-size:12px; font-weight:700; padding:7px 13px; border-radius:100px; border:1px solid var(--line);
+    background:var(--paper-dim); color:var(--ink); cursor:pointer; opacity:.85;
+  }
+  .cat-pills button.active{background:var(--vermilion); color:var(--ink); border-color:var(--vermilion); opacity:1;}
+  .progress-tag{font-family:'JetBrains Mono',monospace; font-size:12px; opacity:.55;}
+
+  .flash-stage{display:flex; align-items:center; justify-content:center; gap:18px; margin:10px 0 22px;}
+  .flip-btn{
+    width:40px; height:40px; border-radius:50%; border:1px solid var(--line); background:var(--paper-dim);
+    cursor:pointer; font-size:16px; color:var(--indigo); flex-shrink:0;
+  }
+  .flip-btn:hover{background:var(--indigo-deep); color:var(--ink);}
+
+  .card-scene{width:100%; max-width:420px; height:260px; perspective:1200px;}
+  .card-flip{
+    width:100%; height:100%; position:relative; transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1); cursor:pointer;
+  }
+  .card-flip.flipped{transform:rotateY(180deg);}
+  .card-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:20px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px;
+    border:1px solid var(--line);
+  }
+  .card-face.front{background:var(--indigo-deep); color:var(--ink);}
+  .card-face.front .word{font-family:'Noto Serif KR',serif; font-weight:900; font-size:52px;}
+  .card-face.front .hint{font-size:11px; margin-top:14px; opacity:.5; text-transform:uppercase; letter-spacing:.1em;}
+  .card-face.back{background:var(--paper-dim); color:var(--ink); transform:rotateY(180deg);}
+  .card-face.back .rom{font-family:'JetBrains Mono',monospace; color:var(--vermilion); font-weight:700; font-size:15px; margin-bottom:8px;}
+  .card-face.back .mean{font-size:24px; font-weight:700;}
+  .card-face.back .cat{font-size:11px; opacity:.5; text-transform:uppercase; letter-spacing:.08em; margin-top:10px;}
+
+  .deck-nav{display:flex; justify-content:center; gap:10px; margin-top:18px;}
+  .deck-nav button{
+    font-family:'Noto Sans KR',sans-serif; font-weight:700; font-size:13px; padding:10px 18px;
+    border-radius:100px; border:1px solid var(--indigo); background:none; color:var(--indigo); cursor:pointer;
+  }
+  .deck-nav button:hover{background:var(--indigo-deep); color:var(--ink);}
+
+  /* ---------- Quiz ---------- */
+  .quiz-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:10px;}
+  .quiz-score{display:flex; gap:18px;}
+  .qstat b{font-family:'Noto Serif KR',serif; font-size:20px; color:var(--indigo); display:block;}
+  .qstat span{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; opacity:.5;}
+
+  .quiz-card{background:var(--paper-dim); border:1px solid var(--line); border-radius:18px; padding:36px; text-align:center;}
+  .quiz-card .qword{font-family:'Noto Serif KR',serif; font-weight:900; font-size:56px; color:var(--indigo); margin-bottom:6px;}
+  .quiz-card .qsub{font-size:12px; opacity:.55; margin-bottom:26px; text-transform:uppercase; letter-spacing:.08em;}
+  .options{display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:480px; margin:0 auto;}
+  .opt-btn{
+    font-family:'Noto Sans KR',sans-serif; font-size:14px; font-weight:600; padding:14px 12px; border-radius:12px;
+    border:1px solid var(--line); background:var(--paper-dim); color:var(--ink); cursor:pointer; transition:all .15s ease;
+  }
+  .opt-btn:hover{border-color:var(--indigo);}
+  .opt-btn.correct{background:var(--jade); border-color:var(--jade); color:var(--ink);}
+  .opt-btn.wrong{background:var(--vermilion); border-color:var(--vermilion); color:var(--ink);}
+  .opt-btn:disabled{cursor:default;}
+
+  .quiz-next{margin-top:22px; text-align:center;}
+  .quiz-next button{
+    font-weight:700; font-size:13px; padding:11px 26px; border-radius:100px; border:none;
+    background:var(--indigo-deep); color:var(--ink); cursor:pointer;
+  }
+
+  .quiz-done{text-align:center; padding:40px 20px;}
+  .quiz-done .big{font-family:'Noto Serif KR',serif; font-size:48px; color:var(--indigo); margin-bottom:8px;}
+  .quiz-done p{opacity:.65; font-size:13.5px; margin-bottom:22px;}
+
+  /* ---------- Practice / voice rehearsal ---------- */
+  .speech-warning{
+    background:rgba(226,102,77,0.14); border:1px solid rgba(226,102,77,0.4); color:var(--ink);
+    font-size:12.5px; padding:12px 16px; border-radius:10px; margin-bottom:20px; line-height:1.5;
+  }
+  .scenario-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:14px;}
+  .scenario-card{
+    background:var(--paper-dim); border:1px solid var(--line); border-radius:16px; padding:20px;
+    cursor:pointer; transition:transform .15s ease, box-shadow .15s ease; text-align:left;
+  }
+  .scenario-card:hover{transform:translateY(-3px); box-shadow:0 10px 24px -14px rgba(21,37,64,0.5);}
+  .level{
+    display:inline-block; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--jade); border:1px solid var(--jade); border-radius:100px; padding:3px 10px; margin-bottom:12px;
+  }
+  .level[data-lvl="Starter"]{color:var(--ochre); border-color:var(--ochre);}
+  .level[data-lvl="Intermediate"]{color:var(--indigo); border-color:var(--indigo);}
+  .scenario-card h3{font-family:'Noto Serif KR',serif; font-size:19px; margin:0 0 8px; color:var(--indigo);}
+  .scenario-card p{font-size:12.5px; opacity:.65; margin:0 0 12px; line-height:1.5;}
+  .scenario-card .preview{font-family:'Noto Serif KR',serif; font-size:15px; color:var(--ink); opacity:.85;}
+
+  .chat-shell{max-width:560px; margin:0 auto;}
+  .chat-back-btn{
+    background:none; border:none; color:var(--indigo); font-weight:700; font-size:13px; cursor:pointer;
+    padding:0 0 18px; display:block;
+  }
+  .chat-dots{display:flex; justify-content:center; gap:6px; margin-bottom:20px;}
+  .chat-dots span{width:7px; height:7px; border-radius:50%; background:var(--line);}
+  .chat-dots span.done{background:var(--jade);}
+  .chat-dots span.current{background:var(--indigo);}
+
+  .chat-bubbles{display:flex; flex-direction:column; gap:14px;}
+  .bubble{max-width:82%; border-radius:16px; padding:14px 16px; border:1px solid var(--line);}
+  .bubble.ai{align-self:flex-start; background:var(--paper-dim); border-bottom-left-radius:4px;}
+  .bubble.user{align-self:flex-end; background:var(--indigo-deep); border-bottom-right-radius:4px;}
+  .bubble .who{font-size:10px; text-transform:uppercase; letter-spacing:.08em; opacity:.5; margin-bottom:6px;}
+  .bubble .kr{font-family:'Noto Serif KR',serif; font-size:19px; color:var(--ink); line-height:1.4;}
+  .bubble .rom{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--ochre); margin-top:5px;}
+  .bubble .en{font-size:12px; opacity:.6; margin-top:4px;}
+  .bubble .bubble-actions{display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;}
+
+  .mic-btn{
+    width:44px; height:44px; border-radius:50%; border:none; background:var(--vermilion); color:var(--ink);
+    font-size:17px; cursor:pointer; flex-shrink:0; transition:transform .15s ease;
+  }
+  .mic-btn.listening{animation:micPulse 1.1s ease-in-out infinite;}
+  @keyframes micPulse{0%{box-shadow:0 0 0 0 rgba(226,102,77,0.55);} 70%{box-shadow:0 0 0 14px rgba(226,102,77,0);} 100%{box-shadow:0 0 0 0 rgba(226,102,77,0);}}
+
+  .type-fallback{display:flex; gap:8px; flex:1; min-width:160px;}
+  .type-fallback input{
+    flex:1; background:var(--paper); border:1px solid var(--line); border-radius:100px; padding:9px 14px;
+    color:var(--ink); font-size:13px; font-family:'Noto Sans KR',sans-serif;
+  }
+  .type-fallback button, .bubble-actions .skip-btn{
+    font-size:12px; font-weight:700; padding:9px 14px; border-radius:100px; border:1px solid var(--line);
+    background:var(--paper); color:var(--ink); cursor:pointer;
+  }
+  .continue-btn{
+    font-size:12.5px; font-weight:700; padding:9px 16px; border-radius:100px; border:none;
+    background:var(--indigo-deep); color:var(--ink); cursor:pointer;
+  }
+  .feedback-tag{font-size:12px; font-weight:700; margin-top:10px;}
+  .feedback-tag.pass{color:var(--jade);}
+  .feedback-tag.fail{color:var(--vermilion);}
+  .said-line{font-size:11.5px; opacity:.6; margin-top:4px; font-style:italic;}
+
+  .convo-complete{text-align:center; padding:30px 10px;}
+  .convo-complete .big{font-family:'Noto Serif KR',serif; font-size:32px; color:var(--indigo); margin-bottom:8px;}
+  .convo-complete p{opacity:.65; font-size:13px; margin-bottom:20px;}
+  .convo-complete-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  footer{text-align:center; padding:30px 24px 50px; font-size:11.5px; opacity:.4;}
+
+  /* ---------- Reading practice ---------- */
+  .passage-card{
+    background:var(--paper-dim); border:1px solid var(--line); border-radius:16px; padding:22px; margin-bottom:20px;
+  }
+  .passage-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .passage-text{
+    font-family:'Noto Serif KR',serif; font-size:21px; line-height:1.9; color:var(--ink);
+  }
+  .passage-text .word{padding:1px 2px; border-radius:4px; transition:background .2s ease;}
+  .passage-text .word.matched{background:rgba(85,176,140,0.22); color:var(--jade);}
+  .passage-text .word.missed{background:rgba(226,102,77,0.2); color:var(--vermilion);}
+  .passage-translation{font-size:13px; opacity:.65; margin-top:14px; line-height:1.6; border-top:1px solid var(--line); padding-top:14px;}
+
+  .reading-controls{display:flex; align-items:center; gap:14px; justify-content:center; margin:22px 0 4px;}
+  .reading-status{font-size:12.5px; opacity:.65;}
+
+  .reading-summary{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:22px 0 18px;
+  }
+  .rstat{background:var(--paper-dim); border:1px solid var(--line); border-radius:12px; padding:14px; text-align:center;}
+  .rstat b{display:block; font-family:'Noto Serif KR',serif; font-size:22px; color:var(--indigo);}
+  .rstat span{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; opacity:.5;}
+  .reading-verdict{
+    text-align:center; font-size:14px; font-weight:700; margin-bottom:18px; color:var(--ink);
+  }
+  .reading-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  @media (max-width:640px){
+    .hero{grid-template-columns:1fr; text-align:left;}
+    .hero-mark{max-width:220px; margin:0 auto;}
+    .hero h1{font-size:32px;}
+    .options{grid-template-columns:1fr;}
+    nav{overflow-x:auto;}
+    .anatomy-note{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="glyph">배우다</span><span class="sub">Learn Hangul</span></div>
+    <nav id="tabnav">
+      <button data-panel="hangul" class="active">Hangul</button>
+      <button data-panel="vocab">Vocabulary</button>
+      <button data-panel="quiz">Quiz</button>
+      <button data-panel="practice">Practice</button>
+      <button data-panel="reading">Reading</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Hunminjeongeum · 1443</div>
+    <h1>Hangul was engineered,<br>not evolved.</h1>
+    <p>King Sejong commissioned an alphabet whose shapes trace the mouth itself — each consonant is a small diagram of where your tongue, teeth, or lips sit. Learn the shapes, then the words.</p>
+    <div class="hero-stats">
+      <div class="hstat"><b>38</b><span>Letters</span></div>
+      <div class="hstat"><b>6</b><span>Articulation families</span></div>
+      <div class="hstat"><b>43</b><span>Starter words</span></div>
+    </div>
+  </div>
+  <div class="hero-mark"><span>한</span></div>
+</div>
+
+<main>
+
+  <!-- HANGUL PANEL -->
+  <section class="panel active" id="panel-hangul">
+    <div class="block-head">
+      <div class="eyebrow">Consonants — 자음</div>
+      <h2>Grouped by where they're spoken</h2>
+      <p>Filter by articulation family to see the shared visual logic. Tap a card's speaker icon to hear it (uses your browser's Korean voice, if available).</p>
+    </div>
+    <div class="family-tabs" id="famTabs"></div>
+    <div class="glyph-grid" id="consonantGrid"></div>
+
+    <div class="anatomy-note">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 40 C8 20, 24 8, 32 8 C48 8, 56 22, 56 36 C56 50, 44 56, 32 56 C18 56, 8 50, 8 40Z" stroke="#F6F1E5" stroke-width="2" opacity="0.5"/>
+        <circle cx="30" cy="34" r="4" fill="#C1432E"/>
+        <path d="M20 44 Q32 52 44 44" stroke="#F6F1E5" stroke-width="2"/>
+      </svg>
+      <div>
+        <h3>Why ㄱ, ㄴ, ㅁ, ㅅ, ㅇ look the way they do</h3>
+        <p>These five are the originals — everything else is built by adding strokes. ㄱ traces the tongue arching to block the back of the mouth (velar). ㄴ traces the tongue tip touching the ridge behind your teeth (alveolar). ㅁ is the square shape of the mouth itself (bilabial). ㅅ mimics a tooth (sibilant). ㅇ is the round open throat (glottal).</p>
+      </div>
+    </div>
+
+    <div class="block-head">
+      <div class="eyebrow">Vowels — 모음</div>
+      <h2>Built from three strokes</h2>
+      <p>Vowels combine a horizontal line (the flat earth), a vertical line (the standing person), and a dot (the round sky) — Sejong's cosmology in three marks.</p>
+    </div>
+    <div class="glyph-grid" id="vowelGrid"></div>
+
+    <div class="block-head">
+      <div class="eyebrow">Compound vowels — 이중모음</div>
+      <h2>Two strokes blended into one sound</h2>
+      <p>These combine two basic vowels into a single glide or blended sound — the same building blocks, read together.</p>
+    </div>
+    <div class="glyph-grid" id="compoundGrid"></div>
+  </section>
+
+  <!-- VOCAB PANEL -->
+  <section class="panel" id="panel-vocab">
+    <div class="block-head">
+      <div class="eyebrow">Flashcards</div>
+      <h2>Build your first vocabulary</h2>
+      <p>Tap the card to flip it. Use the arrows to move through the deck.</p>
+    </div>
+    <div class="flash-controls">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="progress-tag" id="deckProgress">1 / 1</div>
+    </div>
+    <div class="flash-stage">
+      <button class="flip-btn" id="prevCard">‹</button>
+      <div class="card-scene">
+        <div class="card-flip" id="cardFlip">
+          <div class="card-face front">
+            <div class="word" id="cardWord">한</div>
+            <div class="hint">Tap to reveal</div>
+          </div>
+          <div class="card-face back">
+            <div class="rom" id="cardRom">han</div>
+            <div class="mean" id="cardMean">Korean / one</div>
+            <div class="cat" id="cardCat">Greetings</div>
+          </div>
+        </div>
+      </div>
+      <button class="flip-btn" id="nextCard">›</button>
+    </div>
+    <div class="deck-nav">
+      <button id="speakCard">🔊 Pronounce</button>
+      <button id="shuffleDeck">⤨ Shuffle</button>
+    </div>
+  </section>
+
+  <!-- QUIZ PANEL -->
+  <section class="panel" id="panel-quiz">
+    <div class="block-head">
+      <div class="eyebrow">Quick check</div>
+      <h2>Test what you've learned</h2>
+      <p>Ten multiple-choice questions pulled from the vocabulary deck.</p>
+    </div>
+    <div class="quiz-head">
+      <div class="quiz-score">
+        <div class="qstat"><b id="qScore">0</b><span>Score</span></div>
+        <div class="qstat"><b id="qStreak">0</b><span>Streak</span></div>
+        <div class="qstat"><b id="qIndex">1/10</b><span>Question</span></div>
+      </div>
+      <button id="restartQuiz" style="font-size:12px; font-weight:700; padding:8px 14px; border-radius:100px; border:1px solid var(--line); background:var(--paper-dim); color:var(--ink); cursor:pointer;">↻ Restart</button>
+    </div>
+    <div id="quizBody"></div>
+  </section>
+
+  <!-- PRACTICE PANEL -->
+  <section class="panel" id="panel-practice">
+    <div class="block-head">
+      <div class="eyebrow">Voice rehearsal</div>
+      <h2>Practice speaking out loud</h2>
+      <p>Pick a scripted scene, listen to your partner's line, then speak your reply into the mic (or type it) and get scored against the target line — real speech recognition, entirely in your browser.</p>
+    </div>
+    <div id="speechWarning" class="speech-warning" style="display:none;">
+      Your browser doesn't support live speech recognition (this works best in Chrome or Edge). You can still type your answers below.
+    </div>
+    <div id="scenarioList" class="scenario-grid"></div>
+    <div id="chatShell" class="chat-shell" style="display:none;">
+      <button id="backToScenarios" class="chat-back-btn">‹ All scenarios</button>
+      <div id="chatDots" class="chat-dots"></div>
+      <div id="chatBubbles" class="chat-bubbles"></div>
+    </div>
+  </section>
+
+  <!-- READING PANEL -->
+  <section class="panel" id="panel-reading">
+    <div class="block-head">
+      <div class="eyebrow">Read-aloud check</div>
+      <h2>Practice reading, get scored</h2>
+      <p>Pick a passage, read it aloud into the mic, then get a word-by-word match against the original — accuracy, words read, and pace. This is a local transcript comparison, not a generative AI reading your intent, but it's a solid proxy for pronunciation and fluency practice.</p>
+    </div>
+    <div id="readingSpeechWarning" class="speech-warning" style="display:none;">
+      Your browser doesn't support live speech recognition (this works best in Chrome or Edge). You can still paste what you read into the text box below to get scored.
+    </div>
+    <div id="passageList" class="scenario-grid"></div>
+    <div id="readingShell" class="chat-shell" style="display:none;">
+      <button id="backToPassages" class="chat-back-btn">‹ All passages</button>
+      <div class="passage-card">
+        <div class="passage-head">
+          <span class="level" id="passageLevel"></span>
+          <button id="toggleTranslation" class="skip-btn">Show translation</button>
+        </div>
+        <div id="passageText" class="passage-text"></div>
+        <div id="passageTranslation" class="passage-translation" style="display:none;"></div>
+      </div>
+      <div class="reading-controls">
+        <button id="readMicBtn" class="mic-btn">🎤</button>
+        <span id="readingStatus" class="reading-status">Tap the mic and read the passage aloud</span>
+      </div>
+      <div class="type-fallback" id="readingTypeFallback" style="margin-top:10px;">
+        <input type="text" id="readingTypeInput" placeholder="또는 여기에 입력하세요...">
+        <button id="readingCheckTyped">Assess</button>
+      </div>
+      <div id="readingResult"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>Built for self-study — pronunciation uses your browser's speech engine and may not be available on every device.</footer>
+
+<script>
+/* ---------------- DATA ---------------- */
+const consonants = [
+  {ch:'ㄱ', rom:'g/k', fam:'Velar'}, {ch:'ㄴ', rom:'n', fam:'Alveolar'},
+  {ch:'ㄷ', rom:'d/t', fam:'Alveolar'}, {ch:'ㄹ', rom:'r/l', fam:'Alveolar'},
+  {ch:'ㅁ', rom:'m', fam:'Bilabial'}, {ch:'ㅂ', rom:'b/p', fam:'Bilabial'},
+  {ch:'ㅅ', rom:'s', fam:'Sibilant'}, {ch:'ㅇ', rom:'ng/–', fam:'Glottal'},
+  {ch:'ㅈ', rom:'j', fam:'Sibilant'}, {ch:'ㅊ', rom:'ch', fam:'Sibilant'},
+  {ch:'ㅋ', rom:'k', fam:'Velar'}, {ch:'ㅌ', rom:'t', fam:'Alveolar'},
+  {ch:'ㅍ', rom:'p', fam:'Bilabial'}, {ch:'ㅎ', rom:'h', fam:'Glottal'},
+  {ch:'ㄲ', rom:'kk', fam:'Tense'}, {ch:'ㄸ', rom:'tt', fam:'Tense'},
+  {ch:'ㅃ', rom:'pp', fam:'Tense'}, {ch:'ㅆ', rom:'ss', fam:'Tense'},
+  {ch:'ㅉ', rom:'jj', fam:'Tense'}
+];
+const compoundVowels = [
+  {ch:'ㅐ', rom:'ae'}, {ch:'ㅔ', rom:'e'}, {ch:'ㅚ', rom:'oe'}, {ch:'ㅟ', rom:'wi'},
+  {ch:'ㅢ', rom:'ui'}, {ch:'ㅘ', rom:'wa'}, {ch:'ㅝ', rom:'wo'}, {ch:'ㅙ', rom:'wae'}, {ch:'ㅞ', rom:'we'}
+];
+const vowels = [
+  {ch:'ㅏ', rom:'a'}, {ch:'ㅑ', rom:'ya'}, {ch:'ㅓ', rom:'eo'}, {ch:'ㅕ', rom:'yeo'},
+  {ch:'ㅗ', rom:'o'}, {ch:'ㅛ', rom:'yo'}, {ch:'ㅜ', rom:'u'}, {ch:'ㅠ', rom:'yu'},
+  {ch:'ㅡ', rom:'eu'}, {ch:'ㅣ', rom:'i'}
+];
+const vocab = [
+  {kr:'안녕하세요', rom:'annyeonghaseyo', en:'hello', cat:'Greetings'},
+  {kr:'감사합니다', rom:'gamsahamnida', en:'thank you', cat:'Greetings'},
+  {kr:'죄송합니다', rom:'joesonghamnida', en:'sorry', cat:'Greetings'},
+  {kr:'네', rom:'ne', en:'yes', cat:'Greetings'},
+  {kr:'아니요', rom:'aniyo', en:'no', cat:'Greetings'},
+  {kr:'하나', rom:'hana', en:'one', cat:'Numbers'},
+  {kr:'둘', rom:'dul', en:'two', cat:'Numbers'},
+  {kr:'셋', rom:'set', en:'three', cat:'Numbers'},
+  {kr:'넷', rom:'net', en:'four', cat:'Numbers'},
+  {kr:'다섯', rom:'daseot', en:'five', cat:'Numbers'},
+  {kr:'여섯', rom:'yeoseot', en:'six', cat:'Numbers'},
+  {kr:'일곱', rom:'ilgop', en:'seven', cat:'Numbers'},
+  {kr:'여덟', rom:'yeodeol', en:'eight', cat:'Numbers'},
+  {kr:'아홉', rom:'ahop', en:'nine', cat:'Numbers'},
+  {kr:'열', rom:'yeol', en:'ten', cat:'Numbers'},
+  {kr:'밥', rom:'bap', en:'rice / meal', cat:'Food'},
+  {kr:'물', rom:'mul', en:'water', cat:'Food'},
+  {kr:'김치', rom:'gimchi', en:'kimchi', cat:'Food'},
+  {kr:'커피', rom:'keopi', en:'coffee', cat:'Food'},
+  {kr:'과일', rom:'gwail', en:'fruit', cat:'Food'},
+  {kr:'가족', rom:'gajok', en:'family', cat:'Family'},
+  {kr:'어머니', rom:'eomeoni', en:'mother', cat:'Family'},
+  {kr:'아버지', rom:'abeoji', en:'father', cat:'Family'},
+  {kr:'형제', rom:'hyeongje', en:'siblings', cat:'Family'},
+  {kr:'친구', rom:'chingu', en:'friend', cat:'Family'},
+  {kr:'빨간색', rom:'ppalgansaek', en:'red', cat:'Colors'},
+  {kr:'파란색', rom:'paransaek', en:'blue', cat:'Colors'},
+  {kr:'노란색', rom:'noransaek', en:'yellow', cat:'Colors'},
+  {kr:'검은색', rom:'geomeunsaek', en:'black', cat:'Colors'},
+  {kr:'하얀색', rom:'hayansaek', en:'white', cat:'Colors'},
+  {kr:'월요일', rom:'woryoil', en:'Monday', cat:'Days'},
+  {kr:'화요일', rom:'hwayoil', en:'Tuesday', cat:'Days'},
+  {kr:'수요일', rom:'suyoil', en:'Wednesday', cat:'Days'},
+  {kr:'목요일', rom:'mogyoil', en:'Thursday', cat:'Days'},
+  {kr:'금요일', rom:'geumyoil', en:'Friday', cat:'Days'},
+  {kr:'오늘', rom:'oneul', en:'today', cat:'Days'},
+  {kr:'내일', rom:'naeil', en:'tomorrow', cat:'Days'},
+  {kr:'먹다', rom:'meokda', en:'to eat', cat:'Verbs'},
+  {kr:'가다', rom:'gada', en:'to go', cat:'Verbs'},
+  {kr:'보다', rom:'boda', en:'to see', cat:'Verbs'},
+  {kr:'좋다', rom:'jota', en:'to be good', cat:'Verbs'},
+  {kr:'사랑하다', rom:'saranghada', en:'to love', cat:'Verbs'},
+  {kr:'배우다', rom:'baeuda', en:'to learn', cat:'Verbs'}
+];
+
+/* ---------------- TAB NAV ---------------- */
+document.getElementById('tabnav').addEventListener('click', e=>{
+  const btn = e.target.closest('button'); if(!btn) return;
+  document.querySelectorAll('#tabnav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('panel-'+btn.dataset.panel).classList.add('active');
+});
+
+/* ---------------- SPEECH ---------------- */
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------------- HANGUL GRIDS ---------------- */
+const families = ['All', ...new Set(consonants.map(c=>c.fam))];
+const famTabs = document.getElementById('famTabs');
+let activeFam = 'All';
+families.forEach(f=>{
+  const b = document.createElement('button');
+  b.textContent = f;
+  if(f===activeFam) b.classList.add('active');
+  b.onclick = ()=>{ activeFam=f; renderConsonants(); [...famTabs.children].forEach(x=>x.classList.toggle('active', x===b)); };
+  famTabs.appendChild(b);
+});
+
+function glyphCard(ch, rom, fam){
+  const el = document.createElement('div');
+  el.className = 'glyph-card';
+  el.innerHTML = `
+    <button class="speak">🔊</button>
+    <div class="char">${ch}</div>
+    <div class="rom">${rom}</div>
+    ${fam ? `<div class="fam">${fam}</div>` : ''}
+  `;
+  el.querySelector('.speak').onclick = (ev)=>{ ev.stopPropagation(); speak(ch); };
+  el.onclick = ()=>speak(ch);
+  return el;
+}
+
+function renderConsonants(){
+  const grid = document.getElementById('consonantGrid');
+  grid.innerHTML = '';
+  consonants.filter(c=>activeFam==='All'||c.fam===activeFam)
+    .forEach(c=>grid.appendChild(glyphCard(c.ch, c.rom, c.fam)));
+}
+function renderVowels(){
+  const grid = document.getElementById('vowelGrid');
+  grid.innerHTML = '';
+  vowels.forEach(v=>grid.appendChild(glyphCard(v.ch, v.rom)));
+}
+function renderCompound(){
+  const grid = document.getElementById('compoundGrid');
+  grid.innerHTML = '';
+  compoundVowels.forEach(v=>grid.appendChild(glyphCard(v.ch, v.rom)));
+}
+renderConsonants(); renderVowels(); renderCompound();
+
+/* ---------------- FLASHCARDS ---------------- */
+let deck = [...vocab];
+let cardIdx = 0;
+let activeCat = 'All';
+const cats = ['All', ...new Set(vocab.map(v=>v.cat))];
+const catPills = document.getElementById('catPills');
+cats.forEach(c=>{
+  const b = document.createElement('button');
+  b.textContent = c;
+  if(c===activeCat) b.classList.add('active');
+  b.onclick = ()=>{
+    activeCat = c;
+    deck = c==='All' ? [...vocab] : vocab.filter(v=>v.cat===c);
+    cardIdx = 0;
+    [...catPills.children].forEach(x=>x.classList.toggle('active', x===b));
+    renderCard();
+  };
+  catPills.appendChild(b);
+});
+
+const cardFlip = document.getElementById('cardFlip');
+function renderCard(){
+  cardFlip.classList.remove('flipped');
+  const v = deck[cardIdx];
+  document.getElementById('cardWord').textContent = v.kr;
+  document.getElementById('cardRom').textContent = v.rom;
+  document.getElementById('cardMean').textContent = v.en;
+  document.getElementById('cardCat').textContent = v.cat;
+  document.getElementById('deckProgress').textContent = `${cardIdx+1} / ${deck.length}`;
+}
+cardFlip.onclick = ()=>cardFlip.classList.toggle('flipped');
+document.getElementById('nextCard').onclick = ()=>{ cardIdx=(cardIdx+1)%deck.length; renderCard(); };
+document.getElementById('prevCard').onclick = ()=>{ cardIdx=(cardIdx-1+deck.length)%deck.length; renderCard(); };
+document.getElementById('speakCard').onclick = ()=>speak(deck[cardIdx].kr);
+document.getElementById('shuffleDeck').onclick = ()=>{
+  for(let i=deck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]]; }
+  cardIdx = 0; renderCard();
+};
+renderCard();
+
+/* ---------------- QUIZ ---------------- */
+let quizPool = [];
+let qIdx = 0, score = 0, streak = 0;
+const quizBody = document.getElementById('quizBody');
+
+function buildQuiz(){
+  quizPool = [...vocab].sort(()=>Math.random()-0.5).slice(0,10);
+  qIdx = 0; score = 0; streak = 0;
+  updateQuizStats();
+  renderQuestion();
+}
+function updateQuizStats(){
+  document.getElementById('qScore').textContent = score;
+  document.getElementById('qStreak').textContent = streak;
+  document.getElementById('qIndex').textContent = `${Math.min(qIdx+1,10)}/10`;
+}
+function renderQuestion(){
+  if(qIdx >= quizPool.length){
+    quizBody.innerHTML = `
+      <div class="quiz-done">
+        <div class="big">${score}/10</div>
+        <p>${score>=8?'Great instincts.':score>=5?'Solid start — worth another pass.':'Keep drilling the flashcards, then try again.'}</p>
+        <button onclick="buildQuiz()" style="font-weight:700; font-size:13px; padding:11px 26px; border-radius:100px; border:none; background:var(--indigo-deep); color:var(--ink); cursor:pointer;">Try again</button>
+      </div>`;
+    return;
+  }
+  const current = quizPool[qIdx];
+  const wrongPool = vocab.filter(v=>v.en!==current.en).sort(()=>Math.random()-0.5).slice(0,3);
+  const options = [current, ...wrongPool].sort(()=>Math.random()-0.5);
+
+  quizBody.innerHTML = `
+    <div class="quiz-card">
+      <div class="qword">${current.kr}</div>
+      <div class="qsub">${current.rom} · what does this mean?</div>
+      <div class="options">
+        ${options.map(o=>`<button class="opt-btn" data-en="${o.en}">${o.en}</button>`).join('')}
+      </div>
+      <div class="quiz-next" id="quizNextWrap"></div>
+    </div>`;
+
+  document.querySelectorAll('.opt-btn').forEach(btn=>{
+    btn.onclick = ()=>{
+      document.querySelectorAll('.opt-btn').forEach(b=>b.disabled = true);
+      const isCorrect = btn.dataset.en === current.en;
+      if(isCorrect){ btn.classList.add('correct'); score++; streak++; }
+      else{
+        btn.classList.add('wrong');
+        document.querySelectorAll('.opt-btn').forEach(b=>{ if(b.dataset.en===current.en) b.classList.add('correct'); });
+        streak = 0;
+      }
+      updateQuizStats();
+      document.getElementById('quizNextWrap').innerHTML = `<button onclick="nextQuestion()">Next →</button>`;
+    };
+  });
+}
+function nextQuestion(){ qIdx++; updateQuizStats(); renderQuestion(); }
+document.getElementById('restartQuiz').onclick = buildQuiz;
+buildQuiz();
+
+/* ---------------- PRACTICE / VOICE REHEARSAL ---------------- */
+const conversations = [
+  {
+    id:'greeting', title:'Meeting Someone New', level:'Beginner',
+    desc:'Trade first hellos and introduce yourselves.',
+    lines:[
+      {speaker:'ai', kr:'안녕하세요!', rom:'annyeonghaseyo!', en:'Hello!'},
+      {speaker:'user', kr:'안녕하세요.', rom:'annyeonghaseyo.', en:'Hello.'},
+      {speaker:'ai', kr:'제 이름은 지민이에요. 이름이 뭐예요?', rom:'je ireumeun jimin-ieyo. ireumi mwoyeyo?', en:"My name is Jimin. What's your name?"},
+      {speaker:'user', kr:'제 이름은 민수예요.', rom:'je ireumeun minsuyeyo.', en:'My name is Minsu.'},
+      {speaker:'ai', kr:'만나서 반가워요!', rom:'mannaseo bangawoyo!', en:'Nice to meet you!'},
+      {speaker:'user', kr:'저도 반가워요.', rom:'jeodo bangawoyo.', en:'Nice to meet you too.'}
+    ]
+  },
+  {
+    id:'cafe', title:'Ordering at a Café', level:'Beginner',
+    desc:'Order a coffee and pay, start to finish.',
+    lines:[
+      {speaker:'ai', kr:'어서 오세요! 뭐 드릴까요?', rom:'eoseo oseyo! mwo deurilkkayo?', en:'Welcome! What can I get you?'},
+      {speaker:'user', kr:'커피 주세요.', rom:'keopi juseyo.', en:'Coffee, please.'},
+      {speaker:'ai', kr:'네, 여기 있습니다.', rom:'ne, yeogi itseumnida.', en:'Here you go.'},
+      {speaker:'user', kr:'감사합니다.', rom:'gamsahamnida.', en:'Thank you.'},
+      {speaker:'ai', kr:'맛있게 드세요!', rom:'masitge deuseyo!', en:'Enjoy!'},
+      {speaker:'user', kr:'안녕히 계세요.', rom:'annyeonghi gyeseyo.', en:'Goodbye (to the person staying).'}
+    ]
+  },
+  {
+    id:'family', title:'Talking About Family', level:'Intermediate',
+    desc:'Answer a few friendly questions about your family.',
+    lines:[
+      {speaker:'ai', kr:'가족이 몇 명이에요?', rom:'gajogi myeot myeong-ieyo?', en:'How many people are in your family?'},
+      {speaker:'user', kr:'네 명이에요.', rom:'ne myeong-ieyo.', en:"There's four of us."},
+      {speaker:'ai', kr:'형제가 있어요?', rom:'hyeongjega isseoyo?', en:'Do you have siblings?'},
+      {speaker:'user', kr:'네, 언니가 있어요.', rom:'ne, eonniga isseoyo.', en:'Yes, I have an older sister.'},
+      {speaker:'ai', kr:'가족을 사랑해요?', rom:'gajogeul saranghaeyo?', en:'Do you love your family?'},
+      {speaker:'user', kr:'네, 사랑해요.', rom:'ne, saranghaeyo.', en:'Yes, I love them.'}
+    ]
+  }
+];
+
+let activeConvo = null;
+let turnIdx = 0;
+let turnResults = {};
+let recognizer = null;
+let speechSupported = false;
+
+(function initSpeech(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    speechSupported = true;
+    recognizer = new SR();
+    recognizer.lang = 'ko-KR';
+    recognizer.interimResults = false;
+    recognizer.maxAlternatives = 1;
+  } else {
+    document.getElementById('speechWarning').style.display = 'block';
+  }
+})();
+
+function normalizeKr(str){
+  return str.replace(/[\s.!?,~]/g,'');
+}
+function similarity(a,b){
+  a = normalizeKr(a); b = normalizeKr(b);
+  if(!a.length || !b.length) return 0;
+  const dp = Array(a.length+1).fill(null).map(()=>Array(b.length+1).fill(0));
+  for(let i=1;i<=a.length;i++){
+    for(let j=1;j<=b.length;j++){
+      dp[i][j] = a[i-1]===b[j-1] ? dp[i-1][j-1]+1 : Math.max(dp[i-1][j], dp[i][j-1]);
+    }
+  }
+  return dp[a.length][b.length] / Math.max(a.length, b.length);
+}
+
+const scenarioList = document.getElementById('scenarioList');
+const chatShell = document.getElementById('chatShell');
+const chatBubbles = document.getElementById('chatBubbles');
+const chatDots = document.getElementById('chatDots');
+
+function renderScenarios(){
+  scenarioList.innerHTML = '';
+  conversations.forEach(c=>{
+    const card = document.createElement('div');
+    card.className = 'scenario-card';
+    card.innerHTML = `
+      <div class="level" data-lvl="${c.level}">${c.level}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="preview">${c.lines[0].kr}</div>
+    `;
+    card.onclick = ()=>startConversation(c.id);
+    scenarioList.appendChild(card);
+  });
+}
+renderScenarios();
+
+function startConversation(id){
+  activeConvo = conversations.find(c=>c.id===id);
+  turnIdx = 0;
+  turnResults = {};
+  scenarioList.style.display = 'none';
+  chatShell.style.display = 'block';
+  renderDots();
+  renderChat();
+}
+document.getElementById('backToScenarios').onclick = ()=>{
+  if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+  chatShell.style.display = 'none';
+  scenarioList.style.display = 'grid';
+};
+
+function renderDots(){
+  chatDots.innerHTML = '';
+  activeConvo.lines.forEach((_,i)=>{
+    const d = document.createElement('span');
+    if(i < turnIdx) d.classList.add('done');
+    else if(i === turnIdx) d.classList.add('current');
+    chatDots.appendChild(d);
+  });
+}
+
+function renderChat(){
+  chatBubbles.innerHTML = '';
+  renderDots();
+
+  if(turnIdx >= activeConvo.lines.length){
+    const passCount = Object.values(turnResults).filter(r=>r.passed).length;
+    const userTurns = activeConvo.lines.filter(l=>l.speaker==='user').length;
+    chatBubbles.innerHTML = `
+      <div class="convo-complete">
+        <div class="big">Scene complete</div>
+        <p>You landed ${passCount}/${userTurns} of your lines close to the target.</p>
+        <div class="convo-complete-actions">
+          <button class="continue-btn" onclick="startConversation('${activeConvo.id}')">↻ Run it again</button>
+          <button class="skip-btn" id="doneBackBtn">‹ All scenarios</button>
+        </div>
+      </div>`;
+    document.getElementById('doneBackBtn').onclick = ()=>document.getElementById('backToScenarios').click();
+    return;
+  }
+
+  activeConvo.lines.slice(0, turnIdx+1).forEach((line, i)=>{
+    const bubble = document.createElement('div');
+    bubble.className = `bubble ${line.speaker}`;
+    const isCurrent = i === turnIdx;
+    const result = turnResults[i];
+
+    if(line.speaker === 'ai'){
+      bubble.innerHTML = `
+        <div class="who">Partner</div>
+        <div class="kr">${line.kr}</div>
+        <div class="rom">${line.rom}</div>
+        <div class="en">${line.en}</div>
+        ${isCurrent ? `<div class="bubble-actions"><button class="continue-btn" id="aiContinueBtn">Continue →</button></div>` : ''}
+      `;
+      chatBubbles.appendChild(bubble);
+      speak(line.kr);
+      if(isCurrent){
+        document.getElementById('aiContinueBtn').onclick = ()=>{ turnIdx++; renderChat(); };
+      }
+    } else {
+      bubble.innerHTML = `
+        <div class="who">You say</div>
+        <div class="kr">${line.kr}</div>
+        <div class="rom">${line.rom}</div>
+        <div class="en">${line.en}</div>
+        ${isCurrent && !result ? `
+          <div class="bubble-actions">
+            ${speechSupported ? `<button class="mic-btn" id="micBtn">🎤</button>` : ''}
+            <div class="type-fallback">
+              <input type="text" id="typeInput" placeholder="또는 여기에 입력하세요...">
+              <button id="checkTyped">Check</button>
+            </div>
+            <button class="skip-btn" id="skipBtn">Skip</button>
+          </div>
+          <div id="feedbackArea"></div>
+        ` : result ? `
+          <div class="said-line">You said: "${result.said}"</div>
+          <div class="feedback-tag ${result.passed?'pass':'fail'}">${result.passed?'✓ Nice match':(result.skipped?'Skipped':'Keep practicing')}</div>
+        ` : ''}
+      `;
+      chatBubbles.appendChild(bubble);
+
+      if(isCurrent && !result){
+        const feedbackArea = bubble.querySelector('#feedbackArea');
+
+        const evaluate = (said)=>{
+          const score = similarity(said, line.kr);
+          const passed = score >= 0.55;
+          turnResults[i] = {said, passed, skipped:false};
+          feedbackArea.innerHTML = `
+            <div class="said-line">You said: "${said}"</div>
+            <div class="feedback-tag ${passed?'pass':'fail'}">${passed?'✓ Nice match!':'Not quite — try again or continue.'}</div>
+          `;
+          if(passed){
+            setTimeout(()=>{ turnIdx++; renderChat(); }, 900);
+          } else {
+            const retryBtn = document.createElement('button');
+            retryBtn.className = 'continue-btn';
+            retryBtn.style.marginTop = '8px';
+            retryBtn.textContent = 'Continue anyway →';
+            retryBtn.onclick = ()=>{ turnIdx++; renderChat(); };
+            feedbackArea.appendChild(retryBtn);
+          }
+        };
+
+        if(speechSupported){
+          const micBtn = bubble.querySelector('#micBtn');
+          micBtn.onclick = ()=>{
+            micBtn.classList.add('listening');
+            try{ recognizer.start(); }catch(e){}
+            recognizer.onresult = (event)=>{
+              const said = event.results[0][0].transcript;
+              micBtn.classList.remove('listening');
+              evaluate(said);
+            };
+            recognizer.onerror = ()=>{ micBtn.classList.remove('listening'); };
+            recognizer.onend = ()=>{ micBtn.classList.remove('listening'); };
+          };
+        }
+
+        bubble.querySelector('#checkTyped').onclick = ()=>{
+          const val = bubble.querySelector('#typeInput').value.trim();
+          if(val) evaluate(val);
+        };
+        bubble.querySelector('#typeInput').addEventListener('keydown', e=>{
+          if(e.key==='Enter') bubble.querySelector('#checkTyped').click();
+        });
+        bubble.querySelector('#skipBtn').onclick = ()=>{
+          turnResults[i] = {said:'—', passed:false, skipped:true};
+          turnIdx++; renderChat();
+        };
+      }
+    }
+  });
+}
+
+/* ---------------- READING PRACTICE ---------------- */
+const passages = [
+  {
+    id:'objects', title:'Everyday Objects', level:'Starter',
+    text:'책 물 커피 가방 우산',
+    translation:'book · water · coffee · bag · umbrella'
+  },
+  {
+    id:'adjectives', title:'Basic Adjectives', level:'Starter',
+    text:'커요 작아요 좋아요 예뻐요 맛있어요',
+    translation:'big · small · good · pretty · delicious'
+  },
+  {
+    id:'intro', title:'Self Introduction', level:'Beginner',
+    text:'안녕하세요. 제 이름은 민수예요. 저는 학생이에요. 만나서 반가워요.',
+    translation:'Hello. My name is Minsu. I am a student. Nice to meet you.'
+  },
+  {
+    id:'family', title:'My Family', level:'Beginner',
+    text:'저는 가족이 네 명이에요. 아버지, 어머니, 언니 그리고 저예요. 저는 가족을 사랑해요.',
+    translation:'There are four people in my family: father, mother, older sister, and me. I love my family.'
+  },
+  {
+    id:'routine', title:'A Day in My Life', level:'Intermediate',
+    text:'저는 아침에 커피를 마셔요. 그리고 학교에 가요. 저녁에는 친구를 만나요. 오늘은 월요일이에요.',
+    translation:'I drink coffee in the morning. Then I go to school. In the evening, I meet a friend. Today is Monday.'
+  }
+];
+
+let activePassage = null;
+let readingRecognizer = null;
+let readingSupported = false;
+let readStartTime = null;
+let finalTranscriptChunks = [];
+
+(function initReadingSpeech(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(SR){
+    readingSupported = true;
+    readingRecognizer = new SR();
+    readingRecognizer.lang = 'ko-KR';
+    readingRecognizer.continuous = true;
+    readingRecognizer.interimResults = true;
+  } else {
+    document.getElementById('readingSpeechWarning').style.display = 'block';
+  }
+})();
+
+const passageList = document.getElementById('passageList');
+const readingShell = document.getElementById('readingShell');
+
+function renderPassages(){
+  passageList.innerHTML = '';
+  passages.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'scenario-card';
+    card.innerHTML = `
+      <div class="level" data-lvl="${p.level}">${p.level}</div>
+      <h3>${p.title}</h3>
+      <p>${p.text.length > 26 ? p.text.slice(0,26)+'…' : p.text}</p>
+    `;
+    card.onclick = ()=>openPassage(p.id);
+    passageList.appendChild(card);
+  });
+}
+renderPassages();
+
+function tokenize(text){
+  return text.split(/\s+/).map(w=>w.trim()).filter(Boolean);
+}
+function stripPunct(w){
+  return w.replace(/[.,!?~]/g,'');
+}
+
+function openPassage(id){
+  activePassage = passages.find(p=>p.id===id);
+  passageList.style.display = 'none';
+  readingShell.style.display = 'block';
+  document.getElementById('passageLevel').textContent = activePassage.level;
+  document.getElementById('passageTranslation').textContent = activePassage.translation;
+  document.getElementById('passageTranslation').style.display = 'none';
+  document.getElementById('toggleTranslation').textContent = 'Show translation';
+  document.getElementById('readingResult').innerHTML = '';
+  document.getElementById('readingStatus').textContent = 'Tap the mic and read the passage aloud';
+  renderPassageWords(null);
+  finalTranscriptChunks = [];
+}
+document.getElementById('backToPassages').onclick = ()=>{
+  if(readingRecognizer){ try{ readingRecognizer.stop(); }catch(e){} }
+  readingShell.style.display = 'none';
+  passageList.style.display = 'grid';
+};
+document.getElementById('toggleTranslation').onclick = (e)=>{
+  const box = document.getElementById('passageTranslation');
+  const show = box.style.display === 'none';
+  box.style.display = show ? 'block' : 'none';
+  e.target.textContent = show ? 'Hide translation' : 'Show translation';
+};
+
+function renderPassageWords(matchFlags){
+  const words = tokenize(activePassage.text);
+  document.getElementById('passageText').innerHTML = words.map((w,i)=>{
+    let cls = 'word';
+    if(matchFlags){ cls += matchFlags[i] ? ' matched' : ' missed'; }
+    return `<span class="${cls}">${w}</span>`;
+  }).join(' ');
+}
+
+function assessReading(spokenText, elapsedSeconds){
+  const targetWords = tokenize(activePassage.text).map(stripPunct);
+  const spokenWords = tokenize(spokenText).map(stripPunct);
+  const matchFlags = [];
+  let ptr = 0;
+  targetWords.forEach(tw=>{
+    let found = false;
+    for(let j=ptr; j<Math.min(spokenWords.length, ptr+4); j++){
+      if(similarity(tw, spokenWords[j]) >= 0.6){
+        found = true; ptr = j+1; break;
+      }
+    }
+    matchFlags.push(found);
+  });
+  renderPassageWords(matchFlags);
+
+  const matchedCount = matchFlags.filter(Boolean).length;
+  const accuracy = Math.round((matchedCount / targetWords.length) * 100);
+  const minutes = Math.max(elapsedSeconds, 1) / 60;
+  const wpm = Math.round(spokenWords.length / minutes);
+
+  let verdict = 'Keep practicing — try reading a little slower and clearer.';
+  if(accuracy >= 90) verdict = '🌟 Excellent reading!';
+  else if(accuracy >= 70) verdict = '👍 Solid — a few words to tighten up.';
+
+  document.getElementById('readingResult').innerHTML = `
+    <div class="reading-summary">
+      <div class="rstat"><b>${accuracy}%</b><span>Accuracy</span></div>
+      <div class="rstat"><b>${matchedCount}/${targetWords.length}</b><span>Words matched</span></div>
+      <div class="rstat"><b>${wpm}</b><span>Words / min</span></div>
+    </div>
+    <div class="reading-verdict">${verdict}</div>
+    <div class="reading-actions">
+      <button class="continue-btn" id="rereadBtn">↻ Read again</button>
+      <button class="skip-btn" id="readingDoneBackBtn">‹ All passages</button>
+    </div>
+  `;
+  document.getElementById('rereadBtn').onclick = ()=>openPassage(activePassage.id);
+  document.getElementById('readingDoneBackBtn').onclick = ()=>document.getElementById('backToPassages').click();
+}
+
+const readMicBtn = document.getElementById('readMicBtn');
+let isReading = false;
+readMicBtn.onclick = ()=>{
+  if(!readingSupported) return;
+  if(!isReading){
+    isReading = true;
+    finalTranscriptChunks = [];
+    readStartTime = Date.now();
+    readMicBtn.classList.add('listening');
+    readMicBtn.textContent = '⏹';
+    document.getElementById('readingStatus').textContent = 'Listening… tap again when you finish reading';
+    document.getElementById('readingResult').innerHTML = '';
+    renderPassageWords(null);
+    try{ readingRecognizer.start(); }catch(e){}
+    readingRecognizer.onresult = (event)=>{
+      let interim = '';
+      for(let i=event.resultIndex; i<event.results.length; i++){
+        const chunk = event.results[i][0].transcript;
+        if(event.results[i].isFinal) finalTranscriptChunks.push(chunk);
+        else interim += chunk;
+      }
+    };
+    readingRecognizer.onerror = ()=>{ stopReading(); };
+  } else {
+    stopReading();
+  }
+};
+function stopReading(){
+  isReading = false;
+  readMicBtn.classList.remove('listening');
+  readMicBtn.textContent = '🎤';
+  document.getElementById('readingStatus').textContent = 'Tap the mic and read the passage aloud';
+  try{ readingRecognizer.stop(); }catch(e){}
+  const elapsed = (Date.now() - readStartTime) / 1000;
+  const spokenText = finalTranscriptChunks.join(' ').trim();
+  if(spokenText){
+    assessReading(spokenText, elapsed);
+  }
+}
+
+document.getElementById('readingCheckTyped').onclick = ()=>{
+  const val = document.getElementById('readingTypeInput').value.trim();
+  if(val) assessReading(val, 20);
+};
+document.getElementById('readingTypeInput').addEventListener('keydown', e=>{
+  if(e.key==='Enter') document.getElementById('readingCheckTyped').click();
+});
+</script>
+</body>
+</html>
